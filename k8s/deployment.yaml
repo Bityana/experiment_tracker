@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: experiment-tracker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: experiment-tracker
+  template:
+    metadata:
+      labels:
+        app: experiment-tracker
+    spec:
+      containers:
+        - name: experiment-tracker
+          image: experiment-tracker:latest
+          ports:
+            - containerPort: 5000
